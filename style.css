@@ -1,0 +1,97 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #000; }
+
+.viewport-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.frame {
+  width: 100%;
+  max-width: calc(100vh * (16/9));
+  aspect-ratio: 16 / 9;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+@supports not (aspect-ratio: 16/9) {
+  .frame {
+    height: calc(100vw * 9 / 16);
+    max-height: 100vh;
+    max-width: calc(100vh * (16/9));
+  }
+}
+
+/* Backgrounds for each page */
+body.current-page .frame { background-image: url('CurrentBG.jpg'); }
+body.medieval-page .frame { background-image: url('MedievalBG.jpg'); }
+body.prehistoric-page .frame { background-image: url('PrehistoryBG.jpg'); }
+body.year2500-page .frame { background-image: url('2500BG.jpg'); }
+body.year5000-page .frame { background-image: url('5000BG.jpg'); }
+body.question-page .frame { background-image: url('QuestionBG.jpg'); }
+
+.title {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 3rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+  color: white;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+  z-index: 2;
+  text-align: center;
+}
+
+.buttons {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  z-index: 2;
+}
+
+.button-wrap {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.btn {
+  display: block;
+  width: 150px;
+  height: auto;
+  cursor: pointer;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+.btn:hover { transform: translateY(-4px) scale(1.03); opacity: 0.97; }
+
+.btn-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.1rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+  color: white;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+  pointer-events: none;
+}
+
+@media (max-width: 420px) {
+  .btn { width: 110px; }
+  .buttons { gap: 12px; bottom: 3%; }
+  .title { font-size: 2rem; top: 3%; }
+  .btn-text { font-size: 0.9rem; }
+}
